@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2522">
+<title>우리들의 꿈 트리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 아늑한 겨울밤 거실, 귀엽고 다정하게
+   IDEA: 벽난로 옆 크리스마스 트리에 친구들이 장식을 하나씩 다는 장면
+   PICTURE: 진한 청록 벽 + 창밖 눈 + 벽난로 + 통통한 트리, 장식 = 학생 카드
+   COLOUR/TYPE: 청록 #0b2522 벽, 상록 초록 트리, 금빛 별·전구, 장식 5색 / Jua 제목·이름표, Gaegu 손글씨 카드
+   LAYOUT: 제목 → 트리 장면(한 화면) → 하단 고정 '꿈 카드 달기' 버튼 → 모든 카드 */
+:root{--wall:#0b2522;--wall2:#123632;--ink:#fbf6ea;--muted:#a8c4bd;--gold:#ffd257;--floor:#3b2418;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--wall);background-image:radial-gradient(#ffffff0a 1.5px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 장식 모양 (카드마다 하나 골라 트리에 달림) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="o-bauble" viewBox="0 0 60 60"><rect x="25" y="7" width="10" height="8" rx="2" fill="#e0b85c"/><circle cx="30" cy="36" r="21" fill="var(--oc)"/><path d="M10 34 Q30 44 50 34" stroke="#fff" stroke-opacity=".75" stroke-width="3.5" fill="none"/><path d="M12 42 Q30 51 48 42" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/><circle cx="22" cy="27" r="5" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="o-snowman" viewBox="0 0 60 60"><circle cx="30" cy="43" r="14" fill="#fbfdff"/><circle cx="30" cy="23" r="11" fill="#fbfdff"/><rect x="21" y="5" width="18" height="9" rx="1.5" fill="#2a2a35"/><rect x="17" y="13" width="26" height="3.5" rx="1.7" fill="#2a2a35"/><circle cx="26" cy="22" r="1.7" fill="#222"/><circle cx="34" cy="22" r="1.7" fill="#222"/><path d="M30 25 l8 2 -8 1.5z" fill="#f08a24"/><path d="M19 32 h22 v5 h-22z M33 34 h5 v10 h-5z" fill="var(--oc)"/><circle cx="30" cy="42" r="1.6" fill="#333"/><circle cx="30" cy="49" r="1.6" fill="#333"/></symbol>
+  <symbol id="o-gift" viewBox="0 0 60 60"><rect x="10" y="23" width="40" height="31" rx="3" fill="var(--oc)"/><rect x="7" y="16" width="46" height="10" rx="2.5" fill="var(--oc)"/><rect x="7" y="16" width="46" height="10" rx="2.5" fill="#fff" opacity=".22"/><rect x="26" y="16" width="8" height="38" fill="#fff" opacity=".9"/><path d="M30 16 C20 3 11 11 22 16 M30 16 C40 3 49 11 38 16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="o-sock" viewBox="0 0 60 60"><path d="M21 14 h21 v24 l-2 4 c-3 8 -10 12 -20 12 c-8 0 -12 -5 -12 -10 c0 -6 5 -9 13 -10z" fill="var(--oc)"/><path d="M14 47 c4 4 9 5 13 3" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="17" y="7" width="29" height="12" rx="5" fill="#fbfdff"/></symbol>
+  <symbol id="o-candy" viewBox="0 0 60 60"><path d="M37 54 V21 a9.5 9.5 0 0 0 -19 0" stroke="#fbfdff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M37 54 V21 a9.5 9.5 0 0 0 -19 0" stroke="var(--oc)" stroke-width="9" fill="none" stroke-dasharray="5 6"/></symbol>
+  <symbol id="o-cookie" viewBox="0 0 60 60"><path d="M30 5 a9 9 0 0 1 6 15.5 l12 4 a4 4 0 0 1 -2 7.5 l-9 -2 l3 20 a4.5 4.5 0 0 1 -8 2 l-2 -10 l-2 10 a4.5 4.5 0 0 1 -8 -2 l3 -20 l-9 2 a4 4 0 0 1 -2 -7.5 l12 -4 a9 9 0 0 1 6 -15.5z" fill="#c9824a"/><circle cx="26.5" cy="13" r="1.6" fill="#3b2314"/><circle cx="33.5" cy="13" r="1.6" fill="#3b2314"/><path d="M26 17 q4 3 8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="30" cy="29" r="2.2" fill="var(--oc)"/><circle cx="30" cy="36" r="2.2" fill="var(--oc)"/><path d="M14 28 l4 1 M46 28 l-4 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="o-star" viewBox="0 0 60 60"><path d="M30 5 l7.5 15.5 17 2.3 -12.4 11.8 3 16.9 -15.1 -8.1 -15.1 8.1 3 -16.9 -12.4 -11.8 17 -2.3z" fill="#ffd257" stroke="#f0a20f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24.5" cy="28" r="1.8" fill="#5a3b00"/><circle cx="35.5" cy="28" r="1.8" fill="#5a3b00"/><path d="M26.5 33 q3.5 3 7 0" stroke="#5a3b00" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="32" r="2.2" fill="var(--oc)" opacity=".6"/><circle cx="39" cy="32" r="2.2" fill="var(--oc)" opacity=".6"/></symbol>
+  <symbol id="o-mitten" viewBox="0 0 60 60"><path d="M18 46 V24 a12 12 0 0 1 24 0 v4 l4 -4 a5 5 0 0 1 7 7 l-11 12 v3z" fill="var(--oc)"/><path d="M24 30 h12 M24 37 h12" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="15" y="44" width="30" height="11" rx="4.5" fill="#fbfdff"/></symbol>
+</svg>
+
+<style>
+.head{max-width:620px;margin:auto;padding:18px 18px 4px;text-align:center}
+.head h1{font-size:clamp(30px,7vw,44px);color:var(--ink)}
+.head h1 span{color:var(--gold)}
+.head p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.head p b{color:var(--gold);font-family:Jua;font-weight:400;font-size:20px}
+.banner{max-width:560px;margin:10px auto 0;padding:9px 14px;border-radius:12px;background:#ffd25718;border:1px solid #ffd25750;font-size:13.5px;color:#f3e6bf;width:calc(100% - 32px)}
+</style>
+<header class="head" id="head">
+  <h1 id="title">우리들의 <span>꿈 트리</span></h1>
+  <p>지금까지 <b id="count">0</b>개의 꿈이 달렸어요</p>
+</header>
+<p class="banner" id="demo" hidden>미리보기 모드예요. 이 기기에만 저장되고 예시 장식이 들어 있어요. Supabase 주소와 키를 넣으면 모두가 함께 보는 트리가 돼요.</p>
+
+<style>
+.band{background:linear-gradient(transparent 0 89.4%,var(--floor) 89.4%);margin-top:6px}
+.band::after{content:"";display:block;height:28px;background:var(--floor)}
+.scene{position:relative;width:min(100%,560px);margin:auto;aspect-ratio:400/520;container-type:inline-size}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orns{position:absolute;inset:0}
+.orn{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;transform-origin:50% 0}
+.orn::before{content:"";position:absolute;left:50%;top:-14%;height:22%;border-left:1.5px solid #e0b85caa}
+.orn svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px #0007);animation:sway 4s ease-in-out infinite;transform-origin:50% 5%;animation-delay:var(--d)}
+.orn .nick{position:absolute;left:50%;top:94%;transform:translateX(-50%);max-width:170%;padding:1px 7px;border-radius:999px;background:#08201dd9;color:#fff;font-family:Jua;font-size:max(11px,2.9cqi);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 3px #0006}
+.orn.mine .nick{background:var(--gold);color:#3a2600}
+.orn:hover svg,.orn:focus-visible svg{transform:scale(1.15)}
+.orn.new svg{animation:drop 1.2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drop{0%{transform:translateY(-160%) scale(1.8);opacity:0}100%{transform:none;opacity:1}}
+.pager{position:absolute;left:0;right:0;bottom:1.2%;display:flex;justify-content:center;align-items:center;gap:10px}
+.pager button{width:44px;height:44px;border-radius:50%;border:0;background:#00000040;font-size:22px;line-height:1}
+.pager button:disabled{opacity:.3}
+.pager span{font-family:Jua;font-size:17px;min-width:64px;text-align:center}
+.empty{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#08201de6;padding:12px 18px;border-radius:14px;text-align:center;font-family:Jua;font-size:17px;white-space:nowrap}
+</style>
+<main id="treeView">
+  <div class="band">
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 400 520" id="room" aria-hidden="true"></svg>
+      <div class="orns" id="orns"></div>
+      <p class="empty" id="empty" hidden>첫 번째 꿈을 달아 주세요!</p>
+      <nav class="pager" id="pager" hidden><button type="button" id="prev" aria-label="이전 페이지">‹</button><span id="pageNo">1 / 1</span><button type="button" id="next" aria-label="다음 페이지">›</button></nav>
+    </div>
+  </div>
+
+<style>
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b2522 40%);display:flex;justify-content:center;z-index:20}
+.cta button{width:min(100%,460px);min-height:56px;border:0;border-radius:16px;background:var(--gold);color:#3a2600;font-family:Jua;font-size:21px;box-shadow:0 6px 18px #0008}
+.below{max-width:1000px;margin:auto;padding:20px 16px 120px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tools button,.tools a{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff30;background:none;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;color:var(--ink)}
+.below h2{font-size:26px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+</style>
+  <div class="cta" id="cta"><button type="button" id="openWrite">내 꿈 카드 달기</button></div>
+  <section class="below" id="below">
+    <div class="tools"><button type="button" id="qrBtn">QR 띄우기</button><a id="screenLink" href="?screen=1">큰 화면 모드</a></div>
+    <h2>모든 꿈 카드</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<style>
+.write{max-width:560px;margin:auto;padding:4px 18px 60px}
+.wtop{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+.wtop button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff30;background:none}
+.prog{display:flex;gap:6px;margin:14px 0 22px}
+.prog i{flex:1;height:6px;border-radius:9px;background:#ffffff22}
+.prog i.on{background:var(--gold)}
+.step h2{font-size:clamp(24px,5.5vw,30px);margin-bottom:6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 16px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],textarea{width:100%;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #ffffff2e;background:#071a18;min-height:48px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.cnt{text-align:right;font-size:13px;color:var(--muted);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.pick label{margin:0;font-weight:400}
+.chips input,.pick input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;min-height:44px;border-radius:999px;border:1.5px solid #ffffff2e;cursor:pointer}
+.chips input:checked+span,.pick input:checked+span{border-color:var(--gold);background:#ffd25726}
+.chips input:focus-visible+span,.pick input:focus-visible+span{outline:3px solid var(--gold)}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick span{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:1.5px solid #ffffff2e;cursor:pointer;font-size:13px}
+.pick svg{width:44px;height:44px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ideas button{font-size:13px;padding:6px 10px;min-height:34px;border-radius:999px;border:1px dashed #ffffff40;background:none;color:var(--muted)}
+.nav{display:flex;gap:10px;margin-top:26px}
+.btn{flex:1;min-height:54px;border-radius:14px;border:0;font-family:Jua;font-size:20px;background:var(--gold);color:#3a2600}
+.btn.ghost{flex:0 0 auto;padding:0 20px;background:#ffffff14;color:var(--ink)}
+.btn:disabled{opacity:.6}
+.err{color:#ffb0a8;font-size:14px;min-height:22px;margin-top:8px}
+.notice{font-size:13px;color:var(--muted);margin-top:18px}
+.preview{display:grid;justify-items:center;gap:6px;margin:22px 0 4px}
+</style>
+<main class="write" id="writeView" hidden>
+  <div class="wtop"><button type="button" id="toTree">‹ 트리로</button></div>
+  <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <form id="form" novalidate>
+    <section class="step" data-step="0">
+      <h2>반가워요! 먼저 나를 소개해요</h2>
+      <p class="hint">장식 아래 이름표로 보일 닉네임이에요. 실명이나 학교 이름은 적지 말아 주세요.</p>
+      <label for="nickname">닉네임 <small>(최대 12자)</small></label>
+      <input type="text" id="nickname" maxlength="12" autocomplete="off" placeholder="예: 코딩하는 고양이">
+      <label>학년</label>
+      <div class="chips" id="grades"></div>
+    </section>
+    <section class="step" data-step="1" hidden>
+      <h2>나의 꿈과 진로 계획</h2>
+      <p class="hint">되고 싶은 사람, 해보고 싶은 일을 자유롭게 적어요. 아직 몰라도 괜찮아요!</p>
+      <label for="dream">나의 꿈 / 진로 계획</label>
+      <textarea id="dream" maxlength="200" placeholder="예: 많은 사람이 쓰는 앱의 서버를 만드는 백엔드 개발자가 되고 싶어요"></textarea>
+      <div class="cnt" data-for="dream"></div>
+      <div class="ideas" data-target="dream"><button type="button">백엔드 개발자</button><button type="button">AI 연구원</button><button type="button">게임 개발자</button><button type="button">아직 찾는 중!</button></div>
+    </section>
+    <section class="step" data-step="2" hidden>
+      <h2>입시 계획</h2>
+      <p class="hint">가고 싶은 학과, 앞으로 준비할 것을 적어요. 어려우면 비워도 돼요.</p>
+      <label for="plan">입시 계획 <small>(선택)</small></label>
+      <textarea id="plan" maxlength="200" placeholder="예: 컴퓨터소프트웨어학부 목표! 수학이랑 정보 과목 열심히 하고 탐구 보고서 하나 써보기"></textarea>
+      <div class="cnt" data-for="plan"></div>
+    </section>
+    <section class="step" data-step="3" hidden>
+      <h2>오늘 배운 점, 그리고 장식 고르기</h2>
+      <p class="hint">오늘 컴퓨터공학 체험에서 새로 알게 된 것, 재미있었던 것을 적어요.</p>
+      <label for="learned">오늘 컴퓨터공학에 대해 배운 점</label>
+      <textarea id="learned" maxlength="200" placeholder="예: 컴퓨터는 시킨 대로만 움직여서 명령을 정확하게 써야 한다는 걸 알았어요"></textarea>
+      <div class="cnt" data-for="learned"></div>
+      <label>트리에 달 장식</label>
+      <div class="pick" id="orPick"></div>
+      <label>색</label>
+      <div class="chips" id="colors"></div>
+      <label>카드 모양</label>
+      <div class="chips">
+        <label><input type="radio" name="style" value="postit" checked><span>포스트잇</span></label>
+        <label><input type="radio" name="style" value="news"><span>카드뉴스</span></label>
+      </div>
+      <div class="preview" id="preview"></div>
+    </section>
+    <div class="err" id="err" role="alert"></div>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="back" hidden>이전</button>
+      <button type="submit" class="btn" id="go">다음</button>
+    </div>
+    <p class="notice">작성한 카드는 이 사이트에 접속한 모든 친구가 볼 수 있어요. 개인정보(실명, 연락처, 학교)는 적지 말아 주세요.</p>
+  </form>
+</main>
+
+<style>
+.card{width:100%;max-width:340px;font-family:Gaegu,cursive;color:var(--fg);background:var(--bg);position:relative;text-align:left}
+.card.postit{padding:30px 20px 22px;border-radius:2px 2px 18px 2px;box-shadow:0 10px 24px #0007;transform:rotate(var(--r,0deg))}
+.card.postit::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:#ffffff8c}
+.card.news{border-radius:16px;overflow:hidden;box-shadow:0 10px 24px #0007;font-family:"Gowun Dodum",sans-serif}
+.card.news .hd{background:var(--fg);color:var(--bg);padding:16px 18px}
+.card.news .hd b{display:block;font-family:Jua;font-size:13px;opacity:.85;font-weight:400}
+.card.news .hd h3{font-size:24px;margin-top:2px}
+.card.news .bd{padding:14px 18px 18px}
+.card.postit h3{font-family:Gaegu;font-weight:700;font-size:26px;margin-bottom:6px}
+.card .row{margin-top:10px}
+.card .row b{display:block;font-size:14px;opacity:.75}
+.card.postit .row b{font-size:17px}
+.card .row p{margin:2px 0 0;font-size:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.card.news .row p{font-size:15.5px;line-height:1.5}
+.card.news .row{border-top:1px dashed currentColor;padding-top:9px}
+.card.news .row:first-child{border:0;padding:0}
+.card .gr{font-size:14px;opacity:.8}
+.card .ex{position:absolute;right:10px;bottom:6px;font-size:12px;opacity:.6;font-family:"Gowun Dodum"}
+.card .ic{position:absolute;right:12px;top:10px;width:46px;height:46px}
+.card.news .ic{top:12px}
+.grid .card{max-width:none;--r:0deg}
+.overlay{position:fixed;inset:0;background:#031110e0;display:grid;place-items:center;padding:24px;z-index:50;overflow-y:auto}
+.overlay .x{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff22;font-size:24px}
+.qrbox{background:#fffdf6;color:#14231f;padding:22px;border-radius:20px;text-align:center;max-width:340px}
+.qrbox #qr,.qrbox #sideQr{display:grid;place-items:center;margin:10px 0 12px}
+.qrbox code{font-size:13px;word-break:break-all}
+.qrbox button{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#14231f;color:#fff}
+</style>
+<div class="overlay" id="modal" hidden><button class="x" type="button" aria-label="닫기" data-close>×</button><div id="modalBody"></div></div>
+<div class="overlay" id="qrModal" hidden><button class="x" type="button" aria-label="닫기" data-close>×</button>
+  <div class="qrbox"><h2>QR 찍고 꿈 달기</h2><div id="qr"></div><code id="qrUrl"></code><br><button type="button" id="copy">링크 복사</button></div>
+</div>
+
+<style>
+body.screen .cta,body.screen .below,body.screen #writeView,body.screen .banner{display:none!important}
+body.screen .head{padding-top:10px;max-width:none}
+body.screen .wrapS{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:20px;max-width:1500px;margin:auto}
+body.screen .scene{width:auto;height:82vh}
+.side{display:none;text-align:center;padding-right:24px}
+body.screen .side{display:block}
+.side .big{font-family:Jua;font-size:64px;color:var(--gold);line-height:1;margin-top:22px}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ====== 여기만 바꾸면 돼요 ====== */
+const CFG = {
+  SUPABASE_URL: 'https://kskxabjlzgilwrjtjcvs.supabase.co',        // 예: https://abcdefgh.supabase.co
+  SUPABASE_ANON_KEY: 'sb_publishable_ZT4dSEUOmsfXjRYihUpR8g_HH7dvrRm',   // Settings > API Keys 의 Publishable key (sb_publishable_...)
+  TITLE: '우리들의 <span>꿈 트리</span>'
+};
+/* =============================== */
+
+const qs = new URLSearchParams(location.search);
+const ROOM = (qs.get('room') || 'main').replace(/[^\w-]/g, '').slice(0, 30) || 'main';
+const SCREEN = qs.has('screen');
+const PER = 10;
+// [카드 배경, 카드 글씨, 장식 색, 이름]
+const COLORS = {yellow:['#ffe27a','#4d3a00','#f3b61f','노랑'],pink:['#ffbccc','#5c1028','#e9557a','분홍'],mint:['#aeeed3','#0d4a35','#26b383','민트'],sky:['#b3dbff','#0b3a66','#3a8dde','하늘'],lilac:['#dccbff','#341a6e','#8b6ae0','보라']};
+const ORNS = {bauble:'방울',snowman:'눈사람',gift:'선물',sock:'양말',candy:'사탕',cookie:'쿠키',star:'별',mitten:'장갑'};
+const GRADES = ['중1','중2','중3','고1','고2','고3','기타'];
+const SLOTS = [[200,128],[160,212],[242,220],[124,300],[200,290],[276,302],[108,392],[172,378],[236,392],[296,380]];
+const SAMPLE = [
+  {id:'s1',nickname:'코딩하는 고양이',grade:'고1',dream:'게임 서버를 만드는 백엔드 개발자',plan:'정보 과목 열심히 하고 소프트웨어 관련 탐구 보고서 써보기',learned:'컴퓨터는 시킨 대로만 움직여서 명령을 정확히 써야 한다는 걸 알았다',color:'pink',style:'postit',ornament:'snowman',sample:1},
+  {id:'s2',nickname:'별빛 개발자',grade:'중3',dream:'AI로 사람을 돕는 연구원',plan:'',learned:'AI도 데이터로 배운다는 게 신기했다',color:'sky',style:'news',ornament:'star',sample:1},
+  {id:'s3',nickname:'민트초코',grade:'고2',dream:'아직 찾는 중! 그래도 앱 만들기는 해보고 싶다',plan:'컴퓨터공학과랑 소프트웨어학과 비교해 보기',learned:'F12로 웹페이지를 바꿔도 서버 원본은 그대로라는 것',color:'mint',style:'postit',ornament:'gift',sample:1},
+  {id:'s4',nickname:'서버지기',grade:'고1',dream:'클라우드 엔지니어',plan:'',learned:'배달앱 주문 하나에 서버랑 DB가 이렇게 많이 일하는 줄 몰랐다',color:'yellow',style:'news',ornament:'bauble',sample:1}
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = (k, d) => { try { const v = localStorage.getItem(k + ':' + ROOM); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k + ':' + ROOM, JSON.stringify(v)); } catch (e) {} };
+const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+const ornSvg = (o, color) => `<svg viewBox="0 0 60 60" style="--oc:${(COLORS[color] || COLORS.yellow)[2]}"><use href="#o-${ORNS[o] ? o : 'bauble'}"/></svg>`;
+
+let cards = [], sb = null, demo = true, justAdded = null, step = 0, sending = false, page = -1;
+const mine = new Set(load('mine', []));
+const draft = load('draft', {});
+if (CFG.TITLE) $('#title').innerHTML = CFG.TITLE;
+if (SCREEN) document.body.classList.add('screen');
+const studentUrl = location.origin + location.pathname + (ROOM !== 'main' ? '?room=' + ROOM : '');
+$('#screenLink').href = '?screen=1' + (ROOM !== 'main' ? '&room=' + ROOM : '');
+
+/* ---------- 방 + 트리 그리기 ---------- */
+(function drawRoom() {
+  let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const tier = (top, b, w, n) => {
+    let d = `M200 ${top} C${200 + w * .3} ${top + (b - top) * .4} ${200 + w * .8} ${b - 18} ${200 + w} ${b - 4}`;
+    const st = 2 * w / n;
+    for (let k = 0; k < n; k++) { const x1 = 200 + w - st * k, x2 = x1 - st; d += ` Q${(x1 + x2) / 2} ${b + 13} ${x2} ${b - 4}`; }
+    return d + ` C${200 - w * .8} ${b - 18} ${200 - w * .3} ${top + (b - top) * .4} 200 ${top}Z`;
+  };
+  const tiers = [[250,440,150,7],[182,350,128,6],[118,262,100,5],[62,172,68,4]];
+  const paths = tiers.map(t => tier(...t));
+  const flags = Array.from({length: 13}, (_, i) => { const x = 8 + i * 32, y = 14 + Math.sin(i / 12 * Math.PI) * 14; const c = ['#e2574c','#ffd257','#26b383','#f4efe4'][i % 4]; return `<path d="M${x} ${y} l14 2 -5 17z" fill="${c}"/>`; }).join('');
+  const snow = Array.from({length: 26}, () => `<circle cx="${(312 + rnd() * 66).toFixed(1)}" cy="${(52 + rnd() * 92).toFixed(1)}" r="${(0.7 + rnd() * 1.3).toFixed(1)}"/>`).join('');
+  const garland = tiers.slice(0, 3).map(([top, b, w]) => { const y = b - 26, hw = w * .78; return {x1: 200 - hw, x2: 200 + hw, y1: y - 22, y2: y + 6, cy: y + 26}; });
+  const bulbs = ['#ffd257','#e2574c','#7fd3ff','#fff1c1','#9cf0b4'];
+  let lights = '', gl = '';
+  garland.forEach((g, gi) => {
+    gl += `<path d="M${g.x1} ${g.y1} Q200 ${g.cy} ${g.x2} ${g.y2}" stroke="#ffe08a" stroke-width="1.6" fill="none" opacity=".85"/>`;
+    for (let k = 1; k < 10; k++) { const t = k / 10, x = (1 - t) ** 2 * g.x1 + 2 * (1 - t) * t * 200 + t * t * g.x2, y = (1 - t) ** 2 * g.y1 + 2 * (1 - t) * t * g.cy + t * t * g.y2; lights += `<circle cx="${x.toFixed(1)}" cy="${(y + 3).toFixed(1)}" r="3.2" fill="${bulbs[(k + gi) % 5]}"><animate attributeName="opacity" values="1;.3;1" dur="${1.6 + (k % 3) * .7}s" begin="${(k * .23).toFixed(2)}s" repeatCount="indefinite"/></circle>`; }
+  });
+  $('#room').innerHTML = `
+  <defs>
+    <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae72"/><stop offset="1" stop-color="#1b6a43"/></linearGradient>
+    <radialGradient id="sg"><stop offset="0" stop-color="#ffd257" stop-opacity=".75"/><stop offset="1" stop-color="#ffd257" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fg"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    <clipPath id="rh"><rect x="200" y="0" width="200" height="520"/></clipPath>
+  </defs>
+  <path d="M0 10 Q200 40 400 10" stroke="#d8c9a6" stroke-width="1.2" fill="none"/>${flags}
+  <g><rect x="304" y="44" width="82" height="108" rx="6" fill="#6b4a2f"/><rect x="310" y="50" width="70" height="96" rx="3" fill="#14315a"/>
+    <circle cx="362" cy="70" r="9" fill="#fff4cf"/><circle cx="366" cy="67" r="8" fill="#14315a"/>
+    <g fill="#fff" opacity=".85">${snow}</g><path d="M310 138 q18 -8 35 0 t35 0 v8 h-70z" fill="#eef6ff"/>
+    <rect x="343" y="50" width="4" height="96" fill="#6b4a2f"/><rect x="310" y="96" width="70" height="4" fill="#6b4a2f"/><rect x="298" y="150" width="94" height="6" rx="2" fill="#7d5838"/></g>
+  <g><ellipse cx="44" cy="412" rx="70" ry="60" fill="url(#fg)"><animate attributeName="opacity" values=".8;1;.7;1;.8" dur="2.5s" repeatCount="indefinite"/></ellipse>
+    <rect x="-6" y="330" width="96" height="136" fill="#8a4a35"/><g stroke="#6e3626" stroke-width="1.2" opacity=".7"><path d="M-6 352 h96 M-6 374 h96 M-6 396 h96 M-6 418 h96 M-6 440 h96"/></g>
+    <rect x="-12" y="322" width="108" height="12" rx="3" fill="#e9dcc2"/><path d="M14 466 v-58 a30 30 0 0 1 60 0 v58z" fill="#1a0f0b"/>
+    <path d="M28 466 q-4 -26 10 -40 q-2 16 8 22 q2 -20 14 -30 q-2 22 10 26 q4 12 -2 22z" fill="#ff8a2a"><animate attributeName="d" dur="1.2s" repeatCount="indefinite" values="M28 466 q-4 -26 10 -40 q-2 16 8 22 q2 -20 14 -30 q-2 22 10 26 q4 12 -2 22z;M28 466 q-2 -22 12 -34 q-4 14 6 20 q4 -22 12 -34 q0 22 8 28 q6 10 0 20z;M28 466 q-4 -26 10 -40 q-2 16 8 22 q2 -20 14 -30 q-2 22 10 26 q4 12 -2 22z"/></path>
+    <path d="M36 466 q0 -16 8 -22 q0 10 6 12 q2 -10 8 -14 q2 14 4 24z" fill="#ffd257"/><rect x="24" y="460" width="42" height="7" rx="3" fill="#5a3320"/>
+    <path d="M8 334 h12 v16 l6 2 a4 4 0 0 1 -2 8 h-12 a5 5 0 0 1 -4 -5z" fill="#e2574c"/><rect x="7" y="332" width="14" height="6" rx="2" fill="#fff"/></g>
+  <ellipse cx="200" cy="474" rx="150" ry="16" fill="#8f2f2f" opacity=".85"/><ellipse cx="200" cy="474" rx="130" ry="11" fill="none" stroke="#e8c26a" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>
+  <rect x="186" y="430" width="28" height="40" rx="3" fill="#7a4b2a"/><rect x="200" y="430" width="14" height="40" fill="#5e381d"/>
+  ${paths.map(d => `<path d="${d}" fill="url(#tg)"/>`).join('')}
+  <g clip-path="url(#rh)" opacity=".25">${paths.map(d => `<path d="${d}" fill="#062a18"/>`).join('')}</g>
+  ${tiers.map(([top, b, w, n]) => { const st = 2 * w / n; let s = ''; for (let k = 0; k < n; k++) { const x = 200 - w + st * (k + .5); s += `<path d="M${(x - st * .38).toFixed(1)} ${b - 2} Q${x.toFixed(1)} ${b + 9} ${(x + st * .38).toFixed(1)} ${b - 2}" stroke="#7fd39f" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>`; } return s; }).join('')}
+  ${gl}${lights}
+  <g><rect x="92" y="436" width="46" height="36" rx="3" fill="#e2574c"/><rect x="88" y="430" width="54" height="10" rx="2" fill="#f06a5e"/><rect x="111" y="430" width="8" height="42" fill="#ffd257"/>
+    <rect x="262" y="446" width="40" height="26" rx="3" fill="#3a8dde"/><rect x="258" y="440" width="48" height="9" rx="2" fill="#5aa2e8"/><rect x="278" y="440" width="8" height="32" fill="#fff"/>
+    <rect x="300" y="452" width="30" height="20" rx="3" fill="#ffd257"/><rect x="312" y="452" width="6" height="20" fill="#e2574c"/>
+    <path d="M115 430 c-10 -12 -18 -4 -6 0 M115 430 c10 -12 18 -4 6 0" stroke="#ffd257" stroke-width="3" fill="none"/></g>
+  <circle cx="200" cy="50" r="44" fill="url(#sg)"><animate attributeName="r" values="40;48;40" dur="3s" repeatCount="indefinite"/></circle>
+  <path d="M200 22 l8.5 17.5 19.3 2.6 -14 13.4 3.4 19.2 -17.2 -9.2 -17.2 9.2 3.4 -19.2 -14 -13.4 19.3 -2.6z" fill="#ffd257" stroke="#fff3c4" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M200 30 l4 9" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+})();
+
+/* ---------- 트리 위 장식 ---------- */
+function render() {
+  const n = cards.length;
+  $('#count').textContent = n;
+  if ($('#bigCount')) $('#bigCount').textContent = n;
+  const pages = Math.max(1, Math.ceil(n / PER));
+  const cur = page < 0 ? pages - 1 : Math.min(page, pages - 1);
+  const list = cards.slice(cur * PER, cur * PER + PER);
+  $('#orns').innerHTML = list.map((c, i) => {
+    const [x, y] = SLOTS[i];
+    const cls = ['orn', mine.has(c.id) ? 'mine' : '', c.id === justAdded ? 'new' : ''].join(' ');
+    return `<button type="button" class="${cls}" data-id="${esc(c.id)}" style="left:${x / 4}%;top:${y / 5.2}%;--d:-${(hash(c.id) % 40) / 10}s" aria-label="${esc(c.nickname)}의 꿈 카드 열기">${ornSvg(c.ornament, c.color)}<span class="nick">${esc(c.nickname)}</span></button>`;
+  }).join('');
+  $('#empty').hidden = n > 0;
+  $('#pager').hidden = pages < 2;
+  $('#pageNo').textContent = `${cur + 1} / ${pages}`;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === pages - 1;
+  $('#prev').dataset.cur = cur;
+  $('#grid').innerHTML = cards.slice().reverse().map(c => cardHTML(c)).join('') || '<p>아직 카드가 없어요.</p>';
+  justAdded = null;
+}
+$('#prev').addEventListener('click', () => { page = Math.max(0, +$('#prev').dataset.cur - 1); render(); });
+$('#next').addEventListener('click', () => { page = +$('#prev').dataset.cur + 1; render(); });
+$('#orns').addEventListener('click', e => { const b = e.target.closest('.orn'); if (b) openCard(cards.find(c => String(c.id) === b.dataset.id)); });
+
+function cardHTML(c, opts = {}) {
+  const [bg, fg] = COLORS[c.color] || COLORS.yellow;
+  const rot = opts.flat ? 0 : (hash(c.id) % 7) - 3;
+  const rows = [['나의 꿈 · 진로', c.dream], ['입시 계획', c.plan], ['오늘 배운 점', c.learned]].filter(r => r[1]);
+  const body = rows.map(([k, v]) => `<div class="row"><b>${k}</b><p>${esc(v)}</p></div>`).join('');
+  const ex = c.sample ? '<span class="ex">예시 카드</span>' : '';
+  const ic = `<span class="ic">${ornSvg(c.ornament, c.color)}</span>`;
+  const gr = c.grade ? `<span class="gr">${esc(c.grade)}</span>` : '';
+  if (c.style === 'news') return `<article class="card news" style="--bg:${bg};--fg:${fg}"><div class="hd"><b>나의 진로 카드</b><h3>${esc(c.nickname || '닉네임')}</h3>${gr}</div>${ic}<div class="bd">${body}</div>${ex}</article>`;
+  return `<article class="card postit" style="--bg:${bg};--fg:${fg};--r:${rot}deg">${ic}<h3>${esc(c.nickname || '닉네임')} ${gr}</h3>${body}${ex}</article>`;
+}
+function openCard(c) { if (!c) return; $('#modalBody').innerHTML = cardHTML(c); $('#modal').hidden = false; }
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.parentElement.hidden = true));
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.hidden = true; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => o.hidden = true); });
+
+/* ---------- 화면 전환 ---------- */
+function setView(v) {
+  $('#treeView').hidden = v !== 'tree'; $('#head').hidden = v !== 'tree';
+  $('#writeView').hidden = v !== 'write';
+  if (v === 'write') showStep(step); else render();
+  window.scrollTo({top: 0});
+}
+$('#openWrite').addEventListener('click', () => setView('write'));
+$('#toTree').addEventListener('click', () => setView('tree'));
+
+/* ---------- 작성 폼 ---------- */
+$('#grades').innerHTML = GRADES.map((g, i) => `<label><input type="radio" name="grade" value="${g}" ${i === 3 ? 'checked' : ''}><span>${g}</span></label>`).join('');
+$('#colors').innerHTML = Object.entries(COLORS).map(([k, v], i) => `<label><input type="radio" name="color" value="${k}" ${i === 1 ? 'checked' : ''}><span><i class="dot" style="--c:${v[2]}"></i>${v[3]}</span></label>`).join('');
+function drawPick() { const col = (document.querySelector('input[name=color]:checked') || {}).value || 'pink'; const sel = (document.querySelector('input[name=ornament]:checked') || {}).value || draft.ornament || 'bauble';
+  $('#orPick').innerHTML = Object.entries(ORNS).map(([k, name]) => `<label><input type="radio" name="ornament" value="${k}" ${k === sel ? 'checked' : ''}><span>${ornSvg(k, col)}${name}</span></label>`).join(''); }
+const fields = ['nickname','dream','plan','learned'];
+for (const f of fields) if (draft[f]) $('#' + f).value = draft[f];
+for (const n of ['grade','color','style']) if (draft[n]) { const r = document.querySelector(`input[name=${n}][value="${draft[n]}"]`); if (r) r.checked = true; }
+drawPick();
+
+function formData() {
+  const v = id => $('#' + id).value.trim();
+  const r = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
+  return {nickname: v('nickname'), grade: r('grade') || '', dream: v('dream'), plan: v('plan'), learned: v('learned'), color: r('color') || 'pink', style: r('style') || 'postit', ornament: r('ornament') || 'bauble'};
+}
+function updateCounts() { document.querySelectorAll('.cnt').forEach(el => { el.textContent = $('#' + el.dataset.for).value.length + ' / 200'; }); }
+function showStep(n) {
+  step = n;
+  document.querySelectorAll('.step').forEach(s => s.hidden = +s.dataset.step !== n);
+  document.querySelectorAll('.prog i').forEach((b, i) => b.classList.toggle('on', i <= n));
+  $('#back').hidden = n === 0;
+  $('#go').textContent = n === 3 ? '트리에 달기' : '다음';
+  $('#err').textContent = '';
+  if (n === 3) renderPreview();
+  const f = document.querySelector(`.step[data-step="${n}"] input[type=text], .step[data-step="${n}"] textarea`);
+  if (f) f.focus({preventScroll: true});
+}
+function validate(n) {
+  const d = formData();
+  if (n === 0 && !d.nickname) return '닉네임을 적어 주세요.';
+  if (n === 1 && !d.dream) return '꿈이나 진로 계획을 한 줄이라도 적어 주세요.';
+  if (n === 3 && !d.learned) return '오늘 배운 점을 적어 주세요.';
+  return '';
+}
+function renderPreview() { $('#preview').innerHTML = cardHTML({...formData(), id: 'preview'}, {flat: true}); }
+$('#form').addEventListener('input', () => { updateCounts(); save('draft', formData()); if (step === 3) renderPreview(); });
+$('#form').addEventListener('change', e => { if (e.target.name === 'color') drawPick(); save('draft', formData()); if (step === 3) renderPreview(); });
+document.querySelectorAll('.ideas').forEach(box => box.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const t = $('#' + box.dataset.target); t.value = (t.value ? t.value + ' ' : '') + b.textContent; t.dispatchEvent(new Event('input', {bubbles: true}));
+}));
+$('#back').addEventListener('click', () => { showStep(Math.max(0, step - 1)); window.scrollTo({top: 0}); });
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = validate(step); if (msg) { $('#err').textContent = msg; return; }
+  if (step < 3) { showStep(step + 1); window.scrollTo({top: 0}); return; }
+  if (sending) return;
+  sending = true; $('#go').disabled = true; $('#go').textContent = '다는 중…';
+  try {
+    await addCard(formData());
+    fields.forEach(f => $('#' + f).value = ''); save('draft', {}); updateCounts(); step = 0; page = -1;
+    setView('tree');
+  } catch (err) {
+    $('#err').textContent = '카드를 올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+    console.error(err);
+  } finally { sending = false; $('#go').disabled = false; if (step === 3) $('#go').textContent = '트리에 달기'; }
+});
+
+/* ---------- QR ---------- */
+function drawQR(el, size) { el.innerHTML = ''; if (window.QRCode) new QRCode(el, {text: studentUrl, width: size, height: size, correctLevel: QRCode.CorrectLevel.M}); else el.textContent = 'QR을 불러오지 못했어요. 주소를 직접 알려 주세요.'; }
+$('#qrBtn').addEventListener('click', () => { drawQR($('#qr'), 240); $('#qrUrl').textContent = studentUrl; $('#qrModal').hidden = false; });
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(studentUrl); $('#copy').textContent = '복사했어요'; } catch (e) { $('#copy').textContent = '위 주소를 직접 복사해 주세요'; } });
+
+/* ---------- 데이터 ---------- */
+const COLS = 'id,created_at,nickname,grade,dream,plan,learned,color,style,ornament';
+async function fetchAll() {
+  const {data, error} = await sb.from('cards').select(COLS).eq('room', ROOM).order('created_at', {ascending: true}).limit(1000);
+  if (error) { console.error(error); return; }
+  const before = new Set(cards.map(c => c.id));
+  const fresh = data.filter(c => !before.has(c.id));
+  cards = data; render();
+  if (SCREEN && before.size && fresh.length) popNew(fresh[fresh.length - 1]);
+}
+async function addCard(d) {
+  const rec = {...d, room: ROOM};
+  if (demo) { rec.id = 'd' + Date.now(); rec.created_at = new Date().toISOString(); cards.push(rec); save('demo', cards); }
+  else {
+    const {data, error} = await sb.from('cards').insert(rec).select(COLS).single();
+    if (error) throw error;
+    rec.id = data.id; if (!cards.some(c => c.id === data.id)) cards.push(data);
+  }
+  mine.add(rec.id); save('mine', [...mine]); justAdded = rec.id;
+}
+let popTimer;
+function popNew(c) {
+  if (!SCREEN) return;
+  page = -1; justAdded = c.id; render();
+  $('#modalBody').innerHTML = cardHTML(c); $('#modal').hidden = false;
+  clearTimeout(popTimer); popTimer = setTimeout(() => $('#modal').hidden = true, 6000);
+}
+function onChange(p) {
+  if (p.eventType === 'INSERT') {
+    const c = p.new; if (c.room !== ROOM || cards.some(x => x.id === c.id)) return;
+    cards.push(c);
+    if (SCREEN) popNew(c); else render();
+  } else if (p.eventType === 'DELETE') { cards = cards.filter(x => x.id !== p.old.id); render(); }
+  else if (p.eventType === 'UPDATE') { const i = cards.findIndex(x => x.id === p.new.id); if (i > -1) { cards[i] = p.new; render(); } }
+}
+
+/* ---------- 큰 화면 ---------- */
+if (SCREEN) {
+  const wrap = document.createElement('div'); wrap.className = 'wrapS';
+  const band = $('.band'); band.parentNode.insertBefore(wrap, band); wrap.appendChild(band);
+  const side = document.createElement('aside'); side.className = 'side';
+  side.innerHTML = '<div class="qrbox"><h2>QR 찍고 꿈 달기</h2><div id="sideQr"></div></div><div class="big" id="bigCount">0</div><p>개의 꿈이 달렸어요</p>';
+  wrap.appendChild(side);
+  window.addEventListener('load', () => drawQR($('#sideQr'), 220));
+  setInterval(() => { if (!$('#modal').hidden) return; const pages = Math.ceil(cards.length / PER); if (pages > 1) { const cur = +$('#prev').dataset.cur; page = (cur + 1) % pages; render(); } }, 8000);
+}
+
+async function init() {
+  updateCounts();
+  if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase) {
+    demo = false;
+    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    await fetchAll();
+    sb.channel('cards-' + ROOM).on('postgres_changes', {event: '*', schema: 'public', table: 'cards'}, onChange).subscribe();
+    setInterval(fetchAll, 20000);
+  } else {
+    $('#demo').hidden = SCREEN;
+    const saved = load('demo', []);
+    cards = saved.length ? saved : SAMPLE.slice();
+  }
+  setView('tree');
+}
+init();
+}
+</script>
+</body>
+</html>
